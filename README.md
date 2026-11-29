@@ -5,7 +5,7 @@
 Built for the **UnsaidTalks AI-Powered Career Development Platform Hackathon** (29 Nov 2026).
 
 🔗 **Live demo:** <https://rungly-three.vercel.app>
-🎥 **Working demo video:** _add Google Drive link after recording_
+🎥 **Working demo video:** <https://drive.google.com/file/d/1Z7n5ht5Hr55ZrsQ1_wWUYARHBYTVhE6I/view?usp=sharing>
 
 ---
 
@@ -40,7 +40,7 @@ Rungly makes two **Google Gemini** calls, both with a **structured-output JSON s
 
 - **Next.js 16** (App Router) + **TypeScript**
 - **Tailwind CSS** for a responsive, dark, accessible UI
-- **Google Gemini** (`gemini-flash-lite`) with structured output — chosen for low latency during a live demo; the response schema keeps output quality prompt-bounded rather than model-bounded
+- **Google Gemini** (`gemini-flash-lite-latest`) with structured output — chosen for low latency during a live demo; the response schema keeps output quality prompt-bounded rather than model-bounded
 - **localStorage** for plan + progress persistence
 - Deployed on **Vercel**
 
