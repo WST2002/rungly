@@ -12,8 +12,13 @@ export interface SkillAssessment {
   strengths: string[];
 }
 
+export interface SkillToDevelop {
+  skill: string;
+  reason: string;
+}
+
 export interface SkillGap {
-  skillsToDevelop: string[];
+  skillsToDevelop: SkillToDevelop[];
   identifiedGap: string;
   nextStep: string;
 }
@@ -38,6 +43,11 @@ export interface CareerPlan {
   skillGap: SkillGap;
   roadmap: RoadmapWeek[];
   projects: ProjectRec[];
+}
+
+export interface PlanMeta {
+  generatedInMs: number;
+  model: string;
 }
 
 export interface ProfileInput {
