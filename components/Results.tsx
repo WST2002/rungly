@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { computeProgress, planKey, type CareerPlan } from "@/lib/types";
+import { computeProgress, planKey, type CareerPlan, type PlanMeta } from "@/lib/types";
 
 function Check({
   checked,
@@ -63,9 +63,11 @@ function Ring({ pct }: { pct: number }) {
 
 export default function Results({
   plan,
+  meta,
   onRestart,
 }: {
   plan: CareerPlan;
+  meta?: PlanMeta | null;
   onRestart: () => void;
 }) {
   const storageKey = useMemo(() => planKey(plan), [plan]);
@@ -110,6 +112,10 @@ export default function Results({
     taskIds.length
   );
 
+  const weeksComplete = plan.roadmap.filter(
+    (w) => w.activities.length > 0 && w.activities.every((_, i) => done.has(`w${w.week}-a${i}`))
+  ).length;
+
   const a = plan.skillAssessment;
   const g = plan.skillGap;
 
@@ -133,6 +139,14 @@ export default function Results({
             <div>
               {taskIds.filter((id) => done.has(id)).length} / {taskIds.length} tasks
             </div>
+            <div className="mt-0.5 text-[var(--good)]">
+              {weeksComplete} / {plan.roadmap.length} weeks done
+            </div>
+            {meta && (
+              <div className="mt-1 text-xs opacity-70">
+                ⚡ generated in {(meta.generatedInMs / 1000).toFixed(1)}s · {meta.model}
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -168,16 +182,16 @@ export default function Results({
             <span>🎯</span> AI skill-gap analysis
           </h3>
           <p className="label">Skills to develop</p>
-          <div className="mb-3 flex flex-wrap gap-2">
+          <ul className="mb-3 space-y-2">
             {g.skillsToDevelop.map((s) => (
-              <span
-                key={s}
-                className="inline-flex items-center rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3 py-1 text-sm text-amber-200"
-              >
-                {s}
-              </span>
+              <li key={s.skill} className="text-sm">
+                <span className="inline-flex items-center rounded-md border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-2 py-0.5 font-medium text-amber-200">
+                  {s.skill}
+                </span>
+                <span className="ml-2 text-[var(--muted)]">{s.reason}</span>
+              </li>
             ))}
-          </div>
+          </ul>
           <p className="mb-2 text-sm">
             <span className="font-semibold">Gap: </span>
             <span className="text-[var(--muted)]">{g.identifiedGap}</span>
