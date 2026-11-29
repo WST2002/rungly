@@ -72,5 +72,5 @@ export function computeProgress(doneCount: number, total: number): number {
 /** Stable key for a plan so progress persists per target role + timeline. */
 export function planKey(plan: CareerPlan): string {
   const base = `${plan.careerPath.title}|${plan.roadmap.length}`;
-  return "nr_progress_" + base.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+  return "rungly_progress_" + base.toLowerCase().replace(/[^a-z0-9]+/g, "_");
 }

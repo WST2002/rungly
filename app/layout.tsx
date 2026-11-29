@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NextRung — Your AI Career Companion",
+  title: "Rungly — Your AI Career Companion",
   description:
-    "NextRung turns career confusion into a structured, industry-ready journey: AI skill-gap analysis, a week-by-week learning roadmap, project ideas and progress tracking.",
+    "Rungly turns career confusion into a structured, industry-ready journey: AI skill-gap analysis, a week-by-week learning roadmap, project ideas and progress tracking.",
 };
 
 export default function RootLayout({
