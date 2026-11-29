@@ -1,101 +1,96 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import Onboarding from "@/components/Onboarding";
+import Results from "@/components/Results";
+import type { CareerPlan, ProfileInput } from "@/lib/types";
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [plan, setPlan] = useState<CareerPlan | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  async function generate(input: ProfileInput) {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || "Something went wrong.");
+      setPlan(data.plan as CareerPlan);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not generate your plan.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <main className="container-cc py-8 sm:py-12">
+      <header className="mb-8 flex items-center justify-between">
+        <div className="flex items-center gap-2 text-lg font-bold">
+          <span className="text-2xl">🧭</span>
+          <span className="gradient-text">CareerCompass</span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
         <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+          href="https://github.com/WST2002"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noreferrer"
+          className="text-sm text-[var(--muted)] hover:text-[var(--text)]"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
+          AI career companion
         </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+      {!plan && (
+        <section className="mb-10 text-center">
+          <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">
+            From <span className="text-amber-400">career confusion</span> to an{" "}
+            <span className="gradient-text">industry-ready</span> plan
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-[var(--muted)]">
+            Tell CareerCompass your skills, time and goal. It assesses where you are, finds your
+            skill gaps, and builds a week-by-week roadmap with projects — so you always know your
+            next step.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
+            <span className="pill">🎯 AI skill-gap analysis</span>
+            <span className="pill">🗺️ Personalised roadmap</span>
+            <span className="pill">🛠️ Project ideas</span>
+            <span className="pill">📈 Progress tracking</span>
+          </div>
+        </section>
+      )}
+
+      {error && (
+        <div className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          {error}
+        </div>
+      )}
+
+      {loading && !plan && (
+        <div className="card mb-6 flex items-center gap-3">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--brand)] border-t-transparent" />
+          <span className="text-sm text-[var(--muted)]">
+            Analysing your profile and building a personalised plan…
+          </span>
+        </div>
+      )}
+
+      {plan ? (
+        <Results plan={plan} onRestart={() => setPlan(null)} />
+      ) : (
+        <Onboarding onSubmit={generate} loading={loading} />
+      )}
+
+      <footer className="mt-12 border-t border-[var(--border)] pt-6 text-center text-xs text-[var(--muted)]">
+        CareerCompass · built for the UnsaidTalks AI-Powered Career Development Hackathon.
       </footer>
-    </div>
+    </main>
   );
 }
