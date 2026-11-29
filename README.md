@@ -4,7 +4,7 @@
 
 Built for the **UnsaidTalks AI-Powered Career Development Platform Hackathon** (29 Nov 2026).
 
-🔗 **Live demo:** _add after deploy_
+🔗 **Live demo:** <https://rungly-three.vercel.app>
 🎥 **Working demo video:** _add Google Drive link after recording_
 
 ---
