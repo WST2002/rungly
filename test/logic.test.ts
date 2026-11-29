@@ -37,7 +37,7 @@ test("planKey is stable and filesystem/localStorage safe", () => {
     projects: [],
   } satisfies CareerPlan;
   const key = planKey(plan);
-  assert.equal(key, "cc_progress_ai_ml_engineer_2");
+  assert.equal(key, "nr_progress_ai_ml_engineer_2");
   assert.match(key, /^[a-z0-9_]+$/);
   // same plan shape -> same key (progress persists)
   assert.equal(planKey(plan), key);

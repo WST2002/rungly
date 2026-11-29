@@ -34,8 +34,8 @@ export default function Home() {
     <main className="container-cc py-8 sm:py-12">
       <header className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-2 text-lg font-bold">
-          <span className="text-2xl">🧭</span>
-          <span className="gradient-text">CareerCompass</span>
+          <span className="text-2xl">🪜</span>
+          <span className="gradient-text">NextRung</span>
         </div>
         <a
           href="https://github.com/WST2002"
@@ -54,7 +54,7 @@ export default function Home() {
             <span className="gradient-text">industry-ready</span> plan
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-[var(--muted)]">
-            Tell CareerCompass your skills, time and goal. It assesses where you are, finds your
+            Tell NextRung your skills, time and goal. It assesses where you are, finds your
             skill gaps, and builds a week-by-week roadmap with projects — so you always know your
             next step.
           </p>
@@ -89,7 +89,7 @@ export default function Home() {
       )}
 
       <footer className="mt-12 border-t border-[var(--border)] pt-6 text-center text-xs text-[var(--muted)]">
-        CareerCompass · built for the UnsaidTalks AI-Powered Career Development Hackathon.
+        NextRung · built for the UnsaidTalks AI-Powered Career Development Hackathon.
       </footer>
     </main>
   );

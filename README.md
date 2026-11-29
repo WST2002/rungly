@@ -1,4 +1,4 @@
-# 🧭 CareerCompass — Your AI Career Companion
+# 🪜 NextRung — Your AI Career Companion
 
 **From career confusion to an industry-ready plan.**
 
@@ -15,7 +15,7 @@ Students and fresh graduates struggle to know **which career path to pursue, wha
 
 ## The solution
 
-CareerCompass is an intelligent career companion. A student tells it their current skills, the time they can give, and their goal — and it turns that into a **structured, personalised development journey**, powered by AI.
+NextRung is an intelligent career companion. A student tells it their current skills, the time they can give, and their goal — and it turns that into a **structured, personalised development journey**, powered by AI.
 
 ## What it does (core features)
 
@@ -42,8 +42,8 @@ The app sends the student's profile to **Google Gemini** with a **structured-out
 ## Run locally
 
 ```bash
-git clone https://github.com/WST2002/careercompass.git
-cd careercompass
+git clone https://github.com/WST2002/nextrung.git
+cd nextrung
 npm install
 
 # add your Google AI Studio key
