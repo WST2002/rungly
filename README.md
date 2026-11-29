@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧭 CareerCompass — Your AI Career Companion
 
-## Getting Started
+**From career confusion to an industry-ready plan.**
 
-First, run the development server:
+Built for the **UnsaidTalks AI-Powered Career Development Platform Hackathon** (29 Nov 2026).
+
+🔗 **Live demo:** _add after deploy_
+🎥 **Working demo video:** _add Google Drive link after recording_
+
+---
+
+## The problem
+
+Students and fresh graduates struggle to know **which career path to pursue, what skills to build, and how to become industry-ready.** They rely on scattered resources and generic roadmaps, spend time learning without a clear direction, and have no real sense of progress.
+
+## The solution
+
+CareerCompass is an intelligent career companion. A student tells it their current skills, the time they can give, and their goal — and it turns that into a **structured, personalised development journey**, powered by AI.
+
+## What it does (core features)
+
+1. **Career Exploration** — pick from ten technology career paths, or type your own target role.
+2. **Skill Assessment** — infers your current level and lists the concrete skills and strengths you already have.
+3. **AI-Powered Skill-Gap Analysis** — identifies exactly which skills you still need for your chosen role, the gap, and your next step.
+4. **Personalised Learning Roadmap** — an AI-generated, week-by-week plan sized to your available hours and target timeline, with concrete activities and a measurable milestone each week.
+5. **Project Recommendations** — three portfolio projects matched to your level and goal.
+6. **Progress Tracking** — tick off activities and projects; a live progress ring shows how far you've come. Progress is saved in your browser so it persists across visits.
+7. **Meaningful AI** — every recommendation (assessment, gap, roadmap, projects) is generated for *your* profile, not a fixed template.
+
+## How the AI works
+
+The app sends the student's profile to **Google Gemini** with a **structured-output schema**, so the model returns a reliable, typed JSON plan (career path, skill assessment, skill gap, week-by-week roadmap, projects). The key never leaves the server — all AI calls happen in a Next.js route handler (`app/api/generate/route.ts`).
+
+## Tech stack
+
+- **Next.js 15** (App Router) + **TypeScript**
+- **Tailwind CSS** for a responsive, dark, accessible UI
+- **Google Gemini** (`gemini-flash-lite`) with structured output
+- **localStorage** for progress persistence
+- Deployable on **Vercel**
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/WST2002/careercompass.git
+cd careercompass
+npm install
+
+# add your Google AI Studio key
+cp .env.example .env.local
+# edit .env.local and set GEMINI_API_KEY=...
+
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test             # unit tests for progress + plan-key logic
+npm run build        # production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Get a free Gemini API key at <https://aistudio.google.com/app/apikey>.
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  page.tsx                 # landing → onboarding → results flow
+  api/generate/route.ts    # Gemini-backed plan generation (structured output)
+  layout.tsx, globals.css  # theme + metadata
+components/
+  Onboarding.tsx           # career-path picker + profile form
+  Results.tsx              # assessment, gap, roadmap, projects, progress tracking
+lib/
+  types.ts                 # shared types + progress helpers
+test/
+  logic.test.ts            # unit tests
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Made by **Wageesha Tripathi** · [LinkedIn](https://www.linkedin.com/in/wst2002/) · [Email](mailto:tripathiwageesha2002@gmail.com) · [GitHub](https://github.com/WST2002)
