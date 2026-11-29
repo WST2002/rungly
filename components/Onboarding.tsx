@@ -141,10 +141,10 @@ export default function Onboarding({
         {error && <p className="text-sm text-amber-400">{error}</p>}
 
         <button type="submit" className="btn-primary w-full" disabled={loading}>
-          {loading ? "Building your plan…" : "Generate my career plan →"}
+          {loading ? "Preparing your skill check…" : "Start skill check →"}
         </button>
         <p className="text-center text-xs text-[var(--muted)]">
-          Powered by AI · your plan is personalised to your skills, time and goal.
+          Next: a 1-minute AI skill check, then your personalised plan.
         </p>
       </div>
     </form>

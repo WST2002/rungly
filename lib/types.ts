@@ -50,6 +50,21 @@ export interface PlanMeta {
   model: string;
 }
 
+export interface QuizQuestion {
+  id: number;
+  skill: string;
+  question: string;
+  options: string[];
+  answer: number;
+}
+
+export interface QuizResult {
+  score: number;
+  total: number;
+  weakSkills: string[];
+  strongSkills: string[];
+}
+
 export interface ProfileInput {
   targetRole: string;
   currentSkills: string;

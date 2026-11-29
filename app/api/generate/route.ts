@@ -84,6 +84,7 @@ function buildPrompt(p: {
   interests: string;
   weeklyHours: number;
   timelineWeeks: number;
+  assessment?: string;
 }) {
   return `You are an experienced tech career mentor for students and fresh graduates in India.
 A student has given you their profile. Produce a personalised, realistic, industry-aware career plan.
@@ -93,7 +94,7 @@ STUDENT PROFILE
 - Current skills: ${p.currentSkills || "none mentioned"}
 - Interests: ${p.interests || "not specified"}
 - Available learning time: ${p.weeklyHours} hours per week
-- Target timeline: ${p.timelineWeeks} weeks
+- Target timeline: ${p.timelineWeeks} weeks${p.assessment ? `\n\nSKILL-CHECK RESULT (use this to calibrate — this is tested, not self-reported):\n${p.assessment}\nCalibrate their level from this score, and give the weak-scoring skills extra focus in the EARLY weeks of the roadmap.` : ""}
 
 RELEVANCE GUARD
 - Set "relevant" to false ONLY if the target role is clearly NOT a technology / software / data / digital career (e.g. "astronaut", "chef", "doctor"). In that case put 2-4 real adjacent tech roles in "suggestedRoles" and keep the rest minimal.
@@ -210,7 +211,21 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Please choose or enter a target role." }, { status: 400 });
   }
 
-  const prompt = buildPrompt({ targetRole, currentSkills, interests, weeklyHours, timelineWeeks });
+  // Optional tested skill-check result, folded into the prompt for a calibrated plan.
+  let assessment: string | undefined;
+  const a = body.assessment as
+    | { score?: unknown; total?: unknown; weakSkills?: unknown; strongSkills?: unknown }
+    | undefined;
+  if (a && typeof a.score === "number" && typeof a.total === "number") {
+    const weak = Array.isArray(a.weakSkills) ? a.weakSkills.map(String).slice(0, 8) : [];
+    const strong = Array.isArray(a.strongSkills) ? a.strongSkills.map(String).slice(0, 8) : [];
+    assessment =
+      `- Quiz score: ${a.score}/${a.total}\n` +
+      `- Answered correctly on: ${strong.length ? strong.join(", ") : "none"}\n` +
+      `- Struggled with: ${weak.length ? weak.join(", ") : "none"}`;
+  }
+
+  const prompt = buildPrompt({ targetRole, currentSkills, interests, weeklyHours, timelineWeeks, assessment });
   const res = await callGemini(key, prompt);
   if (!res.ok) {
     return NextResponse.json(
