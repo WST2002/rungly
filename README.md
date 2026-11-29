@@ -20,24 +20,29 @@ Rungly is an intelligent career companion. A student tells it their current skil
 ## What it does (core features)
 
 1. **Career Exploration** — pick from ten technology career paths, or type your own target role.
-2. **Skill Assessment** — infers your current level and lists the concrete skills and strengths you already have.
-3. **AI-Powered Skill-Gap Analysis** — identifies exactly which skills you still need for your chosen role, the gap, and your next step.
-4. **Personalised Learning Roadmap** — an AI-generated, week-by-week plan sized to your available hours and target timeline, with concrete activities and a measurable milestone each week.
-5. **Project Recommendations** — three portfolio projects matched to your level and goal.
-6. **Progress Tracking** — tick off activities and projects; a live progress ring shows how far you've come. Progress is saved in your browser so it persists across visits.
-7. **Meaningful AI** — every recommendation (assessment, gap, roadmap, projects) is generated for *your* profile, not a fixed template.
+2. **AI Skill Check** — before building anything, Rungly generates a short 5-question quiz on the core skills for your chosen role. You answer; it scores you. The assessment is **tested, not just self-reported.**
+3. **Skill Assessment** — your level and strengths, calibrated by how you actually did on the quiz.
+4. **AI-Powered Skill-Gap Analysis** — the skills you still need, each with a short reason why it matters for the role, plus your identified gap and next step.
+5. **Personalised Learning Roadmap** — a week-by-week plan sized to your available hours and timeline. The skills you scored *weakest* on get extra focus in the early weeks.
+6. **Project Recommendations** — three portfolio projects matched to your level and goal.
+7. **Progress Tracking** — tick off activities and projects; a live progress ring and a "weeks done" count show how far you've come. Your plan **and** progress persist across reloads.
 
 ## How the AI works
 
-The app sends the student's profile to **Google Gemini** with a **structured-output schema**, so the model returns a reliable, typed JSON plan (career path, skill assessment, skill gap, week-by-week roadmap, projects). The key never leaves the server — all AI calls happen in a Next.js route handler (`app/api/generate/route.ts`).
+Rungly makes two **Google Gemini** calls, both with a **structured-output JSON schema** so the model returns reliable, typed data (never free-text to parse by hand):
+
+1. `POST /api/quiz` — generates the skill-check questions for the chosen role.
+2. `POST /api/generate` — takes the profile **plus the quiz result** and returns the full plan (career path, assessment, skill gap, roadmap, projects). The quiz score is folded into the prompt so the roadmap is calibrated to tested knowledge — the weak-scoring skills are front-loaded.
+
+**Reliability (a non-functional demo loses):** each call has a 25-second timeout and up to 3 retries with backoff on rate-limits / 5xx; the roadmap length is validated and repaired server-side so it always matches the requested number of weeks; a relevance guard steers clearly non-tech roles to suggestions instead of a hallucinated plan. The API key never leaves the server.
 
 ## Tech stack
 
-- **Next.js 15** (App Router) + **TypeScript**
+- **Next.js 16** (App Router) + **TypeScript**
 - **Tailwind CSS** for a responsive, dark, accessible UI
-- **Google Gemini** (`gemini-flash-lite`) with structured output
-- **localStorage** for progress persistence
-- Deployable on **Vercel**
+- **Google Gemini** (`gemini-flash-lite`) with structured output — chosen for low latency during a live demo; the response schema keeps output quality prompt-bounded rather than model-bounded
+- **localStorage** for plan + progress persistence
+- Deployed on **Vercel**
 
 ## Run locally
 
@@ -66,11 +71,13 @@ Get a free Gemini API key at <https://aistudio.google.com/app/apikey>.
 
 ```
 app/
-  page.tsx                 # landing → onboarding → results flow
-  api/generate/route.ts    # Gemini-backed plan generation (structured output)
+  page.tsx                 # flow: onboarding → skill quiz → calibrated plan
+  api/quiz/route.ts        # Gemini-generated skill-check questions (structured output)
+  api/generate/route.ts    # Gemini plan generation, calibrated by the quiz (retry + validation)
   layout.tsx, globals.css  # theme + metadata
 components/
   Onboarding.tsx           # career-path picker + profile form
+  Quiz.tsx                 # skill-check questions, scoring and review
   Results.tsx              # assessment, gap, roadmap, projects, progress tracking
 lib/
   types.ts                 # shared types + progress helpers
