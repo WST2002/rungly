@@ -3,19 +3,80 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0b1020;
+  --bg-soft: #121833;
+  --card: #151c3a;
+  --card-2: #1b2347;
+  --border: #2a3566;
+  --text: #eef1fb;
+  --muted: #9aa6d4;
+  --brand: #7c5cff;
+  --brand-2: #5b8cff;
+  --accent: #ffb020;
+  --good: #34d399;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 600px at 80% -10%, rgba(124, 92, 255, 0.22), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(91, 140, 255, 0.18), transparent 55%),
+    var(--bg);
+  font-family: var(--font-geist-sans), system-ui, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer components {
+  .container-cc {
+    @apply mx-auto w-full max-w-5xl px-4;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--card), var(--card-2));
+    border: 1px solid var(--border);
+    @apply rounded-2xl p-5 shadow-lg;
+  }
+  .pill {
+    background: rgba(124, 92, 255, 0.14);
+    border: 1px solid rgba(124, 92, 255, 0.35);
+    color: #cdd4ff;
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    @apply rounded-xl px-5 py-3 font-semibold text-white shadow-md transition
+      hover:brightness-110 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    @apply rounded-xl px-4 py-2.5 font-medium text-[var(--muted)] transition hover:text-[var(--text)] hover:border-[var(--brand)];
+  }
+  .input {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    @apply w-full rounded-xl px-4 py-3 text-[var(--text)] outline-none transition
+      placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)];
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-[var(--muted)];
+  }
+  .section-title {
+    @apply flex items-center gap-2 text-lg font-bold text-[var(--text)];
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa, #60a5fa 60%, #ffb020);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
