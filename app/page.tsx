@@ -1,14 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Onboarding from "@/components/Onboarding";
 import Results from "@/components/Results";
 import type { CareerPlan, ProfileInput } from "@/lib/types";
+
+const PLAN_KEY = "rungly_current_plan";
 
 export default function Home() {
   const [plan, setPlan] = useState<CareerPlan | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  // Restore the last generated plan so a reload keeps the roadmap and progress.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(PLAN_KEY);
+      if (raw) setPlan(JSON.parse(raw) as CareerPlan);
+    } catch {
+      /* ignore storage errors */
+    }
+  }, []);
 
   async function generate(input: ProfileInput) {
     setLoading(true);
@@ -21,12 +33,27 @@ export default function Home() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Something went wrong.");
-      setPlan(data.plan as CareerPlan);
+      const newPlan = data.plan as CareerPlan;
+      setPlan(newPlan);
+      try {
+        localStorage.setItem(PLAN_KEY, JSON.stringify(newPlan));
+      } catch {
+        /* ignore storage errors */
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not generate your plan.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  function restart() {
+    setPlan(null);
+    try {
+      localStorage.removeItem(PLAN_KEY);
+    } catch {
+      /* ignore storage errors */
     }
   }
 
@@ -83,7 +110,7 @@ export default function Home() {
       )}
 
       {plan ? (
-        <Results plan={plan} onRestart={() => setPlan(null)} />
+        <Results plan={plan} onRestart={restart} />
       ) : (
         <Onboarding onSubmit={generate} loading={loading} />
       )}
